@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+python-multipart
+# Numba (librosa) nie wspiera NumPy 2.5+ — bez pinu sesja pada przy ekstrakcji pitchu.
+numpy>=1.26,<2.5
+librosa
+soundfile
+pillow
+scipy
+torch
+swift-f0
+torchfcpe
+torchcrepe
+pesto-pitch
+# Na końcu: GPU ORT (+ CUDA/cuDNN). Inne pakiety czasem wciągają CPU onnxruntime —
+# run.sh / notebook dogrywają force-reinstall tego wiersza.
+onnxruntime-gpu[cuda,cudnn]
