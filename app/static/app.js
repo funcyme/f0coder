@@ -1,3 +1,244 @@
+// --- i18n (domyślnie EN, przełącznik PL/EN w nagłówku) ---
+const I18N = {
+  en: {
+    title: "f0coder",
+    subtitle: "Source / target audio; CSV optional. Shift+LMB shifts pitch. L/R monitor below.",
+    pitchToolToggle: "Pitch extraction",
+    pitchToolTitle: "Audio → CSV (independent of session)",
+    audio: "Audio",
+    model: "Model",
+    pitchModelAria: "Pitch extraction model",
+    pitchToolRun: "Extract and download CSV",
+    sourceAudio: "Source audio",
+    targetAudio: "Target audio",
+    useCustomCsv: "Use custom .csv pitch",
+    pitchCsv: "Pitch (.csv)",
+    pitchBackendLabel: "Pitch backend (when no CSV)",
+    pitchBackendAria: "Pitch extraction backend",
+    load: "Load",
+    dlSourcePitch: "Download source CSV",
+    dlTargetPitch: "Download target CSV",
+    left: "Left",
+    right: "Right",
+    monLeftAria: "Left channel",
+    monRightAria: "Right channel",
+    monSourceOrig: "Original source audio",
+    monSourceProc: "Processed source audio",
+    monTarget: "Target audio",
+    monTargetTone: "Target pitch tone",
+    leftVolAria: "Left volume",
+    rightVolAria: "Right volume",
+    offset: "Offset (s)",
+    gapModeLabel: "When pitch is missing",
+    gapOriginalOpt: "use original",
+    gapHoldOpt: "hold last",
+    holdLimit: "Hold limit (ms)",
+    autoPreview: "Automatically render preview",
+    hint: "LMB = pan · click = preview start · Shift+LMB = pitch · space = pause · top strip = range · Ctrl+Z · wheel = zoom",
+    legendSource: "source pitch",
+    legendTarget: "target pitch",
+    playPreview: "Render preview",
+    playFromStart: "Play preview from start",
+    stopPreviewRender: "Stop preview rendering",
+    renderScopeAria: "Render range",
+    renderFull: "full file",
+    renderPreviewScope: "preview",
+    render: "Render",
+    stop: "Stop render",
+    none: "none",
+    saved: "Saved {name}",
+    extracting: "Extracting ({backend})…",
+    modelReady: "Model ready{cuda}",
+    modelError: "Model: {err}",
+    modelLoading: "Loading model…{cuda}",
+    serverUnavailable: "Server unavailable",
+    loadingAlready: "Loading already in progress…",
+    loadingExtract: "Loading… pitch extraction ({backend})",
+    loadingPreparing: "Loading… preparing session",
+    extractSession: "Pitch extraction ({backend}) + session…",
+    creatingSession: "Creating session…",
+    preparingEditor: "Preparing editor…",
+    decodingAudio: "Decoding audio…",
+    loadingDone: "Loading: done",
+    loadingError: "Loading: {msg}",
+    errorWord: "error",
+    doneAudio: "Done · {dur} s{note}",
+    pitchAutoNote: " · auto pitch ({bits}, {backend})",
+    bufferIdle: "Preview buffer: —",
+    renderIdle: "File render: —",
+    loadIdle: "Loading: —",
+    bufferWaiting: "Preview buffer: waiting for session",
+    bufferSessionError: "Preview buffer: session error",
+    bufferStale: "Preview buffer: stale",
+    bufferCancelled: "Preview buffer: cancelled",
+    bufferError: "Preview buffer: error",
+    bufferQueue: "Preview buffer: queued…",
+    bufferMsg: "Preview buffer: {msg}",
+    bufferReadyDur: "Preview buffer: ready ({dur} s)",
+    bufferReadyFull: "Preview buffer: ready ({ready} / {target} s)",
+    bufferProgress: "Preview buffer: {buf} / {target} s · {msg}",
+    bufferExtending: "Extending buffer… · {t} s",
+    bufferTimeout: "Preview buffer timeout",
+    bufferErrorShort: "Buffer error",
+    previewError: "Preview error",
+    previewAt: "Preview · {t} s",
+    previewStart: "Preview start: {t} s",
+    previewFrom: "Preview · from {t} s · {ready}/{total} s",
+    previewMonitorFrom: "Monitor preview · from {t} s",
+    previewFromBuffer: "Preview · from {t} s · buffer {dur} s",
+    previewRenderStopped: "Preview rendering stopped",
+    renderingPreviewFrom: "Rendering preview from {t} s…",
+    renderingScopePreview: "Rendering preview range…",
+    renderingFull: "Rendering whole file…",
+    renderPreviewFirst: "Press \u201cRender preview\u201d first",
+    startExtending: "Starting at {t} s — extending buffer…",
+    paused: "Paused · {t} s",
+    selPreview: "Preview: {a}–{b} s ({dur} s)",
+    previewDrag: "Preview (drag from–to)",
+    gapOriginal: "Pitch gaps: original audio",
+    gapHoldMax: "Pitch gaps: hold max {ms} ms, then source pitch",
+    gapHoldLast: "Pitch gaps: hold last pitch",
+    synthesis: "synthesis…",
+    fileRenderStopped: "File render stopped",
+    renderCancelled: "File render: cancelled",
+    renderError: "File render: error",
+    renderErrorMsg: "Render error",
+    renderQueue: "File render: queued…",
+    renderMsg: "File render: {msg}",
+    renderSaved: "File render: saved {name}",
+    fileRenderAlready: "File render already in progress",
+    noFileRender: "No file render in progress",
+  },
+  pl: {
+    title: "f0coder",
+    subtitle: "Source / target audio; CSV opcjonalnie. Shift+LPM przesuwa pitch. Monitor L/R poniżej.",
+    pitchToolToggle: "Ekstrakcja pitchu",
+    pitchToolTitle: "Audio → CSV (niezależnie od sesji)",
+    audio: "Audio",
+    model: "Model",
+    pitchModelAria: "Model ekstrakcji pitchu",
+    pitchToolRun: "Wyodrębnij i pobierz CSV",
+    sourceAudio: "Source audio",
+    targetAudio: "Target audio",
+    useCustomCsv: "Użyj własnego pitchu .csv",
+    pitchCsv: "Pitch (.csv)",
+    pitchBackendLabel: "Backend pitchu (gdy brak CSV)",
+    pitchBackendAria: "Backend ekstrakcji pitchu",
+    load: "Wczytaj",
+    dlSourcePitch: "Pobierz CSV source",
+    dlTargetPitch: "Pobierz CSV target",
+    left: "Lewa",
+    right: "Prawa",
+    monLeftAria: "Lewa słuchawka",
+    monRightAria: "Prawa słuchawka",
+    monSourceOrig: "Source audio oryginalne",
+    monSourceProc: "Source audio po przetworzeniu",
+    monTarget: "Target audio",
+    monTargetTone: "Ton pitchu target",
+    leftVolAria: "Głośność lewa",
+    rightVolAria: "Głośność prawa",
+    offset: "Offset (s)",
+    gapModeLabel: "Przy braku pitchu",
+    gapOriginalOpt: "użyj oryginału",
+    gapHoldOpt: "użyj ostatniego",
+    holdLimit: "Limit hold (ms)",
+    autoPreview: "Automatycznie renderuj podgląd",
+    hint: "LPM = pan · klik = start podglądu · Shift+LPM = pitch · spacja = pauza · pasek u góry = zakres · Ctrl+Z · kółko = zoom",
+    legendSource: "source pitch",
+    legendTarget: "target pitch",
+    playPreview: "Renderuj podgląd",
+    playFromStart: "Odtwórz podgląd od początku",
+    stopPreviewRender: "Zatrzymaj renderowanie podglądu",
+    renderScopeAria: "Zakres renderu",
+    renderFull: "całość",
+    renderPreviewScope: "podgląd",
+    render: "Renderuj",
+    stop: "Zatrzymaj render",
+    none: "brak",
+    saved: "Zapisano {name}",
+    extracting: "Ekstrakcja ({backend})…",
+    modelReady: "Model gotowy{cuda}",
+    modelError: "Model: {err}",
+    modelLoading: "Ładowanie modelu…{cuda}",
+    serverUnavailable: "Serwer niedostępny",
+    loadingAlready: "Wczytywanie już trwa…",
+    loadingExtract: "Wczytywanie… ekstrakcja pitchu ({backend})",
+    loadingPreparing: "Wczytywanie… przygotowanie sesji",
+    extractSession: "Ekstrakcja pitchu ({backend}) + sesja…",
+    creatingSession: "Tworzenie sesji…",
+    preparingEditor: "Przygotowanie edytora…",
+    decodingAudio: "Dekodowanie audio…",
+    loadingDone: "Wczytywanie: gotowe",
+    loadingError: "Wczytywanie: {msg}",
+    errorWord: "błąd",
+    doneAudio: "Gotowe · {dur} s{note}",
+    pitchAutoNote: " · pitch auto ({bits}, {backend})",
+    bufferIdle: "Bufor podglądu: —",
+    renderIdle: "Render pliku: —",
+    loadIdle: "Wczytywanie: —",
+    bufferWaiting: "Bufor podglądu: czekam na sesję",
+    bufferSessionError: "Bufor podglądu: błąd sesji",
+    bufferStale: "Bufor podglądu: nieaktualny",
+    bufferCancelled: "Bufor podglądu: anulowany",
+    bufferError: "Bufor podglądu: błąd",
+    bufferQueue: "Bufor podglądu: kolejka…",
+    bufferMsg: "Bufor podglądu: {msg}",
+    bufferReadyDur: "Bufor podglądu: gotowy ({dur} s)",
+    bufferReadyFull: "Bufor podglądu: gotowy ({ready} / {target} s)",
+    bufferProgress: "Bufor podglądu: {buf} / {target} s · {msg}",
+    bufferExtending: "Dokładanie bufora… · {t} s",
+    bufferTimeout: "Timeout bufora podglądu",
+    bufferErrorShort: "Błąd bufora",
+    previewError: "Błąd podglądu",
+    previewAt: "Podgląd · {t} s",
+    previewStart: "Start podglądu: {t} s",
+    previewFrom: "Podgląd · od {t} s · {ready}/{total} s",
+    previewMonitorFrom: "Podgląd monitora · od {t} s",
+    previewFromBuffer: "Podgląd · od {t} s · bufor {dur} s",
+    previewRenderStopped: "Renderowanie podglądu zatrzymane",
+    renderingPreviewFrom: "Renderuję podgląd od {t} s…",
+    renderingScopePreview: "Renderowanie zakresu podglądu…",
+    renderingFull: "Renderowanie całego pliku…",
+    renderPreviewFirst: "Najpierw wciśnij \u201eRenderuj podgląd\u201d",
+    startExtending: "Start od {t} s — dokładanie bufora…",
+    paused: "Pauza · {t} s",
+    selPreview: "Podgląd: {a}–{b} s ({dur} s)",
+    previewDrag: "Podgląd (przeciągnij od–do)",
+    gapOriginal: "Braki pitchu: oryginalne audio",
+    gapHoldMax: "Braki pitchu: hold max {ms} ms, potem source pitch",
+    gapHoldLast: "Braki pitchu: stały ton z ostatniego",
+    synthesis: "synteza…",
+    fileRenderStopped: "Render do pliku zatrzymany",
+    renderCancelled: "Render pliku: anulowany",
+    renderError: "Render pliku: błąd",
+    renderErrorMsg: "Błąd renderu",
+    renderQueue: "Render pliku: kolejka…",
+    renderMsg: "Render pliku: {msg}",
+    renderSaved: "Render pliku: zapisano {name}",
+    fileRenderAlready: "Render do pliku już trwa",
+    noFileRender: "Brak trwającego renderu do pliku",
+  },
+}
+
+let lang = (() => {
+  try {
+    const saved = localStorage.getItem("f0coder-lang")
+    return saved === "pl" || saved === "en" ? saved : "en"
+  } catch {
+    return "en"
+  }
+})()
+
+function tr(key, vars = {}) {
+  let s = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key
+  for (const [k, v] of Object.entries(vars)) {
+    s = s.replaceAll(`{${k}}`, String(v))
+  }
+  return s
+}
+
+const fileNameLabels = []
+
 const sourceAudioInput = document.querySelector("#source-audio")
 const sourcePitchInput = document.querySelector("#source-pitch")
 const targetAudioInput = document.querySelector("#target-audio")
@@ -146,16 +387,16 @@ function setProgressUI(bar, pctEl, labelEl, state, message, progress = 0, fallba
 }
 
 function setBufferUI(state, message, progress = 0) {
-  setProgressUI(bufferBar, bufferPct, bufferLabel, state, message, progress, "Bufor podglądu: —")
+  setProgressUI(bufferBar, bufferPct, bufferLabel, state, message, progress, tr("bufferIdle"))
 }
 
 function setRenderUI(state, message, progress = 0) {
-  setProgressUI(renderBar, renderPct, renderLabel, state, message, progress, "Render pliku: —")
+  setProgressUI(renderBar, renderPct, renderLabel, state, message, progress, tr("renderIdle"))
 }
 
 function setLoadUI(state, message, progress = 0, { visible = true } = {}) {
   if (loadRow) loadRow.hidden = !visible
-  setProgressUI(loadBar, loadPct, loadLabel, state, message, progress, "Wczytywanie: —")
+  setProgressUI(loadBar, loadPct, loadLabel, state, message, progress, tr("loadIdle"))
 }
 
 let sessionLoading = false
@@ -174,9 +415,10 @@ function setPitchDownloadEnabled(enabled) {
   if (dlTargetPitchBtn) dlTargetPitchBtn.disabled = !enabled
 }
 
-function fileLabel(input, label, emptyText = "brak") {
+function fileLabel(input, label) {
+  fileNameLabels.push({ input, label })
   input.addEventListener("change", () => {
-    label.textContent = input.files?.[0]?.name || emptyText
+    label.textContent = input.files?.[0]?.name || tr("none")
     syncLoadBtn()
   })
 }
@@ -187,7 +429,7 @@ function wireCsvToggle(toggle, slot, input, label) {
     if (slot) slot.hidden = !on
     if (!on && input) {
       input.value = ""
-      if (label) label.textContent = "brak"
+      if (label) label.textContent = tr("none")
     }
     syncLoadBtn()
   }
@@ -196,15 +438,15 @@ function wireCsvToggle(toggle, slot, input, label) {
 }
 
 fileLabel(sourceAudioInput, sourceAudioName)
-fileLabel(sourcePitchInput, sourcePitchName, "brak")
+fileLabel(sourcePitchInput, sourcePitchName)
 fileLabel(targetAudioInput, targetAudioName)
-fileLabel(targetPitchInput, targetPitchName, "brak")
+fileLabel(targetPitchInput, targetPitchName)
 wireCsvToggle(sourceCsvToggle, sourceCsvSlot, sourcePitchInput, sourcePitchName)
 wireCsvToggle(targetCsvToggle, targetCsvSlot, targetPitchInput, targetPitchName)
 setPitchDownloadEnabled(false)
 syncLoadBtn()
 updateHoldLimitUI()
-setRenderUI("", "Render pliku: —", 0)
+setRenderUI("", tr("renderIdle"), 0)
 
 // --- Niezależna ekstrakcja pitchu (nagłówek) ---
 const pitchToolToggle = document.querySelector("#pitch-tool-toggle")
@@ -215,6 +457,7 @@ const pitchToolBackend = document.querySelector("#pitch-tool-backend")
 const pitchToolRun = document.querySelector("#pitch-tool-run")
 const pitchToolStatus = document.querySelector("#pitch-tool-status")
 let pitchToolBusy = false
+fileNameLabels.push({ input: pitchToolAudio, label: pitchToolAudioName })
 
 function setPitchToolStatus(text, kind = "") {
   if (!pitchToolStatus) return
@@ -244,7 +487,7 @@ document.addEventListener("click", (ev) => {
 
 pitchToolAudio?.addEventListener("change", () => {
   if (pitchToolAudioName) {
-    pitchToolAudioName.textContent = pitchToolAudio.files?.[0]?.name || "brak"
+    pitchToolAudioName.textContent = pitchToolAudio.files?.[0]?.name || tr("none")
   }
   syncPitchToolRun()
 })
@@ -255,7 +498,7 @@ pitchToolRun?.addEventListener("click", async () => {
   pitchToolBusy = true
   syncPitchToolRun()
   const backend = pitchToolBackend?.value || "swiftf0"
-  setPitchToolStatus(`Ekstrakcja (${backend})…`)
+  setPitchToolStatus(tr("extracting", { backend }))
   const form = new FormData()
   form.append("audio", file)
   form.append("pitch_backend", backend)
@@ -273,7 +516,7 @@ pitchToolRun?.addEventListener("click", async () => {
     a.download = name
     a.click()
     URL.revokeObjectURL(url)
-    setPitchToolStatus(`Zapisano ${name}`, "ok")
+    setPitchToolStatus(tr("saved", { name }), "ok")
   } catch (err) {
     setPitchToolStatus(err.message || String(err), "error")
   } finally {
@@ -284,25 +527,88 @@ pitchToolRun?.addEventListener("click", async () => {
 
 syncPitchToolRun()
 
+function renderModelStatus(data) {
+  const cuda = data.ort_cuda ? " · CUDA" : " · CPU"
+  if (data.model_ready) {
+    modelStatus.textContent = tr("modelReady", { cuda })
+    return
+  }
+  if (data.model_error) {
+    modelStatus.textContent = tr("modelError", { err: data.model_error })
+    return
+  }
+  modelStatus.textContent = tr("modelLoading", { cuda })
+}
+
 async function pollModel() {
   try {
     const res = await fetch("/api/status")
     const data = await res.json()
-    const cuda = data.ort_cuda ? " · CUDA" : " · CPU"
-    if (data.model_ready) {
-      modelStatus.textContent = `Model gotowy${cuda}`
-      return
-    }
-    if (data.model_error) {
-      modelStatus.textContent = `Model: ${data.model_error}`
-      return
-    }
-    modelStatus.textContent = `Ładowanie modelu…${cuda}`
+    renderModelStatus(data)
+    if (data.model_ready || data.model_error) return
   } catch {
-    modelStatus.textContent = "Serwer niedostępny"
+    modelStatus.textContent = tr("serverUnavailable")
   }
   setTimeout(pollModel, 1500)
 }
+
+function applyLang() {
+  document.documentElement.lang = lang
+  document.title = tr("title")
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    el.textContent = tr(el.dataset.i18n)
+  })
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    el.setAttribute("aria-label", tr(el.dataset.i18nAria))
+  })
+  document.querySelectorAll(".lang-switch button").forEach((btn) => {
+    const active = btn.dataset.lang === lang
+    btn.classList.toggle("active", active)
+    btn.setAttribute("aria-pressed", active ? "true" : "false")
+  })
+  for (const { input, label } of fileNameLabels) {
+    if (label && !input?.files?.[0]) label.textContent = tr("none")
+  }
+  updateSelLabel()
+  if (!bufferJobId && !bufferTimer && previewParamsMatch() && previewCache?.complete) {
+    setBufferUI(
+      "ready",
+      tr("bufferReadyFull", {
+        ready: previewCache.buffer.duration.toFixed(2),
+        target: (previewCache.targetSec || selEnd - selStart).toFixed(2),
+      }),
+      1,
+    )
+  } else if (!bufferJobId && !bufferTimer && bufferPct.textContent.trim() === "0%") {
+    setBufferUI("", tr("bufferIdle"), 0)
+  }
+  if (!renderJobId && renderPct.textContent.trim() === "0%") {
+    setRenderUI("", tr("renderIdle"), 0)
+  }
+  if (!sessionLoading && loadPct.textContent.trim() === "0%") {
+    setLoadUI("", tr("loadIdle"), 0, { visible: !loadRow.hidden })
+  }
+  fetch("/api/status")
+    .then((res) => res.json())
+    .then((data) => renderModelStatus(data))
+    .catch(() => {
+      modelStatus.textContent = tr("serverUnavailable")
+    })
+}
+
+document.querySelectorAll(".lang-switch button").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const next = btn.dataset.lang === "pl" ? "pl" : "en"
+    if (next === lang) return
+    lang = next
+    try {
+      localStorage.setItem("f0coder-lang", lang)
+    } catch {}
+    applyLang()
+  })
+})
+
+applyLang()
 pollModel()
 
 async function decodeSessionAudio(url) {
@@ -315,7 +621,7 @@ async function decodeSessionAudio(url) {
 loadBtn.addEventListener("click", async () => {
   if (!filesReady()) return
   if (sessionLoading) {
-    setStatus("Wczytywanie już trwa…")
+    setStatus(tr("loadingAlready"))
     return
   }
   sessionLoading = true
@@ -326,12 +632,12 @@ loadBtn.addEventListener("click", async () => {
   const needExtract = !srcPitch || !tgtPitch
   const backend = pitchBackendSelect?.value || "swiftf0"
   const loadMsg = needExtract
-    ? `Wczytywanie… ekstrakcja pitchu (${backend})`
-    : "Wczytywanie… przygotowanie sesji"
+    ? tr("loadingExtract", { backend })
+    : tr("loadingPreparing")
   setStatus(loadMsg)
   setLoadUI("busy", loadMsg, 0.08)
-  setBufferUI("busy", "Bufor podglądu: czekam na sesję", 0)
-  setRenderUI("", "Render pliku: —", 0)
+  setBufferUI("busy", tr("bufferWaiting"), 0)
+  setRenderUI("", tr("renderIdle"), 0)
   const form = new FormData()
   form.append("source_audio", sourceAudioInput.files[0])
   form.append("target_audio", targetAudioInput.files[0])
@@ -342,14 +648,14 @@ loadBtn.addEventListener("click", async () => {
     setLoadUI(
       "busy",
       needExtract
-        ? `Ekstrakcja pitchu (${backend}) + sesja…`
-        : "Tworzenie sesji…",
+        ? tr("extractSession", { backend })
+        : tr("creatingSession"),
       0.25,
     )
     const res = await fetch("/api/session", { method: "POST", body: form })
     if (!res.ok) throw new Error(await readError(res))
     session = await res.json()
-    setLoadUI("busy", "Przygotowanie edytora…", 0.55)
+    setLoadUI("busy", tr("preparingEditor"), 0.55)
     offset = 0
     viewStart = 0
     viewSpan = Math.min(12, session.duration)
@@ -374,7 +680,7 @@ loadBtn.addEventListener("click", async () => {
     specImage.src = `data:image/png;base64,${session.spectrogram}`
     await specImage.decode().catch(() => {})
 
-    setLoadUI("busy", "Dekodowanie audio…", 0.75)
+    setLoadUI("busy", tr("decodingAudio"), 0.75)
     const [srcBuf, tgtBuf] = await Promise.all([
       decodeSessionAudio(`/api/session/${session.session_id}/audio`),
       decodeSessionAudio(`/api/session/${session.session_id}/target`),
@@ -386,19 +692,19 @@ loadBtn.addEventListener("click", async () => {
     if (session.source_pitch_extracted) extractedBits.push("source")
     if (session.target_pitch_extracted) extractedBits.push("target")
     const extractNote = extractedBits.length
-      ? ` · pitch auto (${extractedBits.join("+")}, ${session.pitch_backend || backend})`
+      ? tr("pitchAutoNote", { bits: extractedBits.join("+"), backend: session.pitch_backend || backend })
       : ""
-    setLoadUI("ready", "Wczytywanie: gotowe", 1)
-    setStatus(`Gotowe · ${session.duration.toFixed(2)} s${extractNote}`, "ok")
+    setLoadUI("ready", tr("loadingDone"), 1)
+    setStatus(tr("doneAudio", { dur: session.duration.toFixed(2), note: extractNote }), "ok")
     draw()
   } catch (err) {
     setStatus(err.message || String(err), "error")
-    setLoadUI("error", `Wczytywanie: ${err.message || "błąd"}`, 0)
+    setLoadUI("error", tr("loadingError", { msg: err.message || tr("errorWord") }), 0)
     session = null
     sourceBuffer = null
     targetBuffer = null
     setPitchDownloadEnabled(false)
-    setBufferUI("error", "Bufor podglądu: błąd sesji", 0)
+    setBufferUI("error", tr("bufferSessionError"), 0)
   } finally {
     sessionLoading = false
     syncLoadBtn()
@@ -420,7 +726,7 @@ async function downloadPitchCsv(which) {
     a.download = name
     a.click()
     URL.revokeObjectURL(url)
-    setStatus(`Zapisano ${name}`, "ok")
+    setStatus(tr("saved", { name }), "ok")
   } catch (err) {
     setStatus(err.message || String(err), "error")
   }
@@ -470,13 +776,13 @@ function invalidatePreviewCache() {
   if (jobId) {
     fetch(`/api/preview/jobs/${jobId}/cancel`, { method: "POST" }).catch(() => {})
   }
-  setBufferUI("", "Bufor podglądu: nieaktualny", 0)
+  setBufferUI("", tr("bufferStale"), 0)
   if (autoPreviewCheckbox?.checked && session) {
     requestPreviewRender(false)
   }
 }
 
-function cancelPreviewRender(message = "Renderowanie podglądu zatrzymane") {
+function cancelPreviewRender(message = null) {
   previewRenderWanted = false
   waitingForBuffer = false
   bufferToken += 1
@@ -490,8 +796,8 @@ function cancelPreviewRender(message = "Renderowanie podglądu zatrzymane") {
   if (jobId) {
     fetch(`/api/preview/jobs/${jobId}/cancel`, { method: "POST" }).catch(() => {})
   }
-  setBufferUI("", "Bufor podglądu: anulowany", 0)
-  setStatus(message)
+  setBufferUI("", tr("bufferCancelled"), 0)
+  setStatus(message || tr("previewRenderStopped"))
 }
 
 function holdMaxKey(ms = currentHoldMaxMs()) {
@@ -584,14 +890,14 @@ function maybeContinueAfterBuffer() {
   }
   waitingForBuffer = false
   startPreviewFrom(t)
-  setStatus(`Podgląd · ${t.toFixed(2)} s`)
+  setStatus(tr("previewAt", { t: t.toFixed(2) }))
 }
 
 async function startPreviewBuffer() {
   if (!session) return
   if (previewParamsMatch() && previewCache?.complete) {
     previewRenderWanted = false
-    setBufferUI("ready", `Bufor podglądu: gotowy (${previewCache.buffer.duration.toFixed(2)} s)`, 1)
+    setBufferUI("ready", tr("bufferReadyDur", { dur: previewCache.buffer.duration.toFixed(2) }), 1)
     maybeContinueAfterBuffer()
     return
   }
@@ -610,7 +916,7 @@ async function startPreviewBuffer() {
   previewCache = null
   if (resumeWait) setPlayCursorMarker(clampToPreview(waitAt), true)
   else waitingForBuffer = false
-  setBufferUI("busy", "Bufor podglądu: kolejka…", 0.02)
+  setBufferUI("busy", tr("bufferQueue"), 0.02)
 
   try {
     const payload = {
@@ -630,12 +936,12 @@ async function startPreviewBuffer() {
     const job = await res.json()
     if (token !== bufferToken) return
     bufferJobId = job.job_id
-    setBufferUI("busy", `Bufor podglądu: ${job.message || "synteza…"}`, job.progress || 0.02)
+    setBufferUI("busy", tr("bufferMsg", { msg: job.message || tr("synthesis") }), job.progress || 0.02)
     pollPreviewJob(token, reqOffset, reqStart, reqEnd, reqGapMode, reqHoldKey, 0)
   } catch (err) {
     if (token !== bufferToken) return
     previewRenderWanted = false
-    setBufferUI("error", "Bufor podglądu: błąd", 0)
+    setBufferUI("error", tr("bufferError"), 0)
     setStatus(err.message || String(err), "error")
   }
 }
@@ -650,13 +956,13 @@ async function pollPreviewJob(token, reqOffset, reqStart, reqEnd, reqGapMode, re
 
     if (job.status === "cancelled") {
       previewRenderWanted = false
-      setBufferUI("", "Bufor podglądu: anulowany", 0)
+      setBufferUI("", tr("bufferCancelled"), 0)
       return
     }
     if (job.status === "error") {
       previewRenderWanted = false
-      setBufferUI("error", "Bufor podglądu: błąd", job.progress || 0)
-      setStatus(job.error || "Błąd podglądu", "error")
+      setBufferUI("error", tr("bufferError"), job.progress || 0)
+      setStatus(job.error || tr("previewError"), "error")
       return
     }
 
@@ -683,7 +989,7 @@ async function pollPreviewJob(token, reqOffset, reqStart, reqEnd, reqGapMode, re
         job.target_sec,
       )
       if (!previewParamsMatch()) {
-        setBufferUI("", "Bufor podglądu: nieaktualny", 0)
+        setBufferUI("", tr("bufferStale"), 0)
         return
       }
       maybeContinueAfterBuffer()
@@ -696,13 +1002,13 @@ async function pollPreviewJob(token, reqOffset, reqStart, reqEnd, reqGapMode, re
     if (job.status === "ready") {
       publishPreviewCache(reqOffset, reqStart, reqEnd, reqGapMode, reqHoldKey, true, target)
       if (!previewParamsMatch()) {
-        setBufferUI("", "Bufor podglądu: nieaktualny", 0)
+        setBufferUI("", tr("bufferStale"), 0)
         return
       }
       previewRenderWanted = false
       setBufferUI(
         "ready",
-        `Bufor podglądu: gotowy (${previewCache.buffer.duration.toFixed(2)} / ${target.toFixed(2)} s)`,
+        tr("bufferReadyFull", { ready: previewCache.buffer.duration.toFixed(2), target: target.toFixed(2) }),
         1,
       )
       maybeContinueAfterBuffer()
@@ -711,7 +1017,7 @@ async function pollPreviewJob(token, reqOffset, reqStart, reqEnd, reqGapMode, re
 
     setBufferUI(
       "busy",
-      `Bufor podglądu: ${buffered.toFixed(1)} / ${target.toFixed(1)} s · ${job.message || "synteza…"}`,
+      tr("bufferProgress", { buf: buffered.toFixed(1), target: target.toFixed(1), msg: job.message || tr("synthesis") }),
       progress,
     )
     bufferPollTimer = setTimeout(
@@ -721,16 +1027,16 @@ async function pollPreviewJob(token, reqOffset, reqStart, reqEnd, reqGapMode, re
   } catch (err) {
     if (token !== bufferToken) return
     previewRenderWanted = false
-    setBufferUI("error", "Bufor podglądu: błąd", 0)
+    setBufferUI("error", tr("bufferError"), 0)
     setStatus(err.message || String(err), "error")
   }
 }
 
 function describeGapMode() {
-  if (currentGapMode() === "original") return "Braki pitchu: oryginalne audio"
+  if (currentGapMode() === "original") return tr("gapOriginal")
   const ms = currentHoldMaxMs()
-  if (ms != null) return `Braki pitchu: hold max ${ms} ms, potem source pitch`
-  return "Braki pitchu: stały ton z ostatniego"
+  if (ms != null) return tr("gapHoldMax", { ms })
+  return tr("gapHoldLast")
 }
 
 gapModeSelect.addEventListener("change", () => {
@@ -793,7 +1099,7 @@ function redo() {
 
 function updateSelLabel() {
   const dur = Math.max(0, selEnd - selStart)
-  selLabel.textContent = `Podgląd: ${selStart.toFixed(2)}–${selEnd.toFixed(2)} s (${dur.toFixed(2)} s)`
+  selLabel.textContent = tr("selPreview", { a: selStart.toFixed(2), b: selEnd.toFixed(2), dur: dur.toFixed(2) })
 }
 
 function setSelection(a, b) {
@@ -1059,7 +1365,7 @@ function onPreviewSourceEnded(src, playedUntil) {
     playhead.audioStart = playedUntil
     stopPlayheadRaf()
     draw()
-    setStatus(`Dokładanie bufora… · ${playedUntil.toFixed(2)} s`)
+    setStatus(tr("bufferExtending", { t: playedUntil.toFixed(2) }))
     return
   }
 
@@ -1081,11 +1387,11 @@ function startPreviewFrom(audioTime) {
       stopSource()
       if (bufferJobId || bufferTimer || previewRenderWanted) {
         setPlayCursorMarker(target, true)
-        setStatus(`Start od ${target.toFixed(2)} s — dokładanie bufora…`)
+        setStatus(tr("startExtending", { t: target.toFixed(2) }))
         return true
       }
       setPlayCursorMarker(target, false)
-      setStatus("Najpierw wciśnij „Renderuj podgląd”")
+      setStatus(tr("renderPreviewFirst"))
       return false
     }
   } else if (!playbackCanStart()) {
@@ -1133,7 +1439,7 @@ function pausePreview() {
   stopPlayheadRaf()
   stopSource()
   draw()
-  setStatus(`Pauza · ${t.toFixed(2)} s`)
+  setStatus(tr("paused", { t: t.toFixed(2) }))
 }
 
 function resumePreview() {
@@ -1141,11 +1447,11 @@ function resumePreview() {
   const t = playhead.pausedAt
   if (!playbackCanStart()) {
     waitingForBuffer = true
-    setStatus(`Dokładanie bufora… · ${t.toFixed(2)} s`)
+    setStatus(tr("bufferExtending", { t: t.toFixed(2) }))
     return
   }
   startPreviewFrom(t)
-  setStatus(`Podgląd · ${t.toFixed(2)} s`)
+  setStatus(tr("previewAt", { t: t.toFixed(2) }))
 }
 
 function togglePausePreview() {
@@ -1164,16 +1470,16 @@ function seekPreview(t, opts = {}) {
 
   if (keepPaused && !resume) {
     setPlayCursorMarker(target, false)
-    setStatus(`Start podglądu: ${target.toFixed(2)} s`)
+    setStatus(tr("previewStart", { t: target.toFixed(2) }))
     return
   }
 
   // graj / czekaj na bufor od wskazanego miejsca
   if (startPreviewFrom(target)) {
-    if (!waitingForBuffer) setStatus(`Podgląd · ${target.toFixed(2)} s`)
+    if (!waitingForBuffer) setStatus(tr("previewAt", { t: target.toFixed(2) }))
   } else {
     setPlayCursorMarker(target, false)
-    setStatus(`Start podglądu: ${target.toFixed(2)} s`)
+    setStatus(tr("previewStart", { t: target.toFixed(2) }))
   }
 }
 
@@ -1196,7 +1502,7 @@ function cancelRenderPoll() {
   }
 }
 
-function cancelFileRender(message = "Render do pliku zatrzymany") {
+function cancelFileRender(message = null) {
   cancelRenderPoll()
   const jobId = renderJobId
   renderJobId = null
@@ -1207,8 +1513,8 @@ function cancelFileRender(message = "Render do pliku zatrzymany") {
   if (jobId) {
     fetch(`/api/render/jobs/${jobId}/cancel`, { method: "POST" }).catch(() => {})
   }
-  setRenderUI("", "Render pliku: anulowany", 0)
-  setStatus(message)
+  setRenderUI("", tr("renderCancelled"), 0)
+  setStatus(message || tr("fileRenderStopped"))
   renderBtn.disabled = false
 }
 
@@ -1221,7 +1527,7 @@ stopBtn.addEventListener("click", () => {
     cancelFileRender()
     return
   }
-  setStatus("Brak trwającego renderu do pliku")
+  setStatus(tr("noFileRender"))
 })
 
 async function renderAndPlayPreview(startAt) {
@@ -1238,16 +1544,16 @@ async function renderAndPlayPreview(startAt) {
     if (monitorNeedsProcessed() && previewCache) {
       const ready = previewCache.buffer.duration.toFixed(2)
       const total = (previewCache.targetSec || (selEnd - selStart)).toFixed(2)
-      setStatus(`Podgląd · od ${startAt.toFixed(2)} s · ${ready}/${total} s`, "ok")
+      setStatus(tr("previewFrom", { t: startAt.toFixed(2), ready, total }), "ok")
     } else {
-      setStatus(`Podgląd monitora · od ${startAt.toFixed(2)} s`, "ok")
+      setStatus(tr("previewMonitorFrom", { t: startAt.toFixed(2) }), "ok")
     }
     return
   }
 
   playPreviewBtn.disabled = true
   if (playFromStartBtn) playFromStartBtn.disabled = true
-  setStatus(`Renderuję podgląd od ${startAt.toFixed(2)} s…`)
+  setStatus(tr("renderingPreviewFrom", { t: startAt.toFixed(2) }))
   requestPreviewRender(true)
   stopSource()
   setPlayCursorMarker(startAt, true)
@@ -1260,18 +1566,18 @@ async function renderAndPlayPreview(startAt) {
         (previewBufferedEnd() > startAt + 0.05 || previewCache.complete)
       ) break
       if (!previewRenderWanted && !bufferJobId && !bufferTimer) {
-        throw new Error("Renderowanie podglądu zatrzymane")
+        throw new Error(tr("previewRenderStopped"))
       }
-      if (Date.now() - started > 120000) throw new Error("Timeout bufora podglądu")
+      if (Date.now() - started > 120000) throw new Error(tr("bufferTimeout"))
       if (bufferBar.classList.contains("error")) {
-        throw new Error(statusEl.textContent || "Błąd bufora")
+        throw new Error(statusEl.textContent || tr("bufferErrorShort"))
       }
       await new Promise((r) => setTimeout(r, 100))
     }
     stopSource()
     startPreviewFrom(startAt)
     setStatus(
-      `Podgląd · od ${startAt.toFixed(2)} s · bufor ${previewCache?.buffer?.duration?.toFixed(2) || "?"} s`,
+      tr("previewFromBuffer", { t: startAt.toFixed(2), dur: previewCache?.buffer?.duration?.toFixed(2) || "?" }),
       "ok",
     )
   } catch (err) {
@@ -1296,7 +1602,7 @@ playFromStartBtn?.addEventListener("click", async () => {
 renderBtn.addEventListener("click", async () => {
   if (!session) return
   if (renderJobId || renderAbort) {
-    setStatus("Render do pliku już trwa")
+    setStatus(tr("fileRenderAlready"))
     return
   }
   stopPlayback()
@@ -1314,11 +1620,11 @@ renderBtn.addEventListener("click", async () => {
   if (scope === "preview") {
     body.start = selStart
     body.duration = Math.max(0.1, selEnd - selStart)
-    setStatus("Renderowanie zakresu podglądu…")
+    setStatus(tr("renderingScopePreview"))
   } else {
-    setStatus("Renderowanie całego pliku…")
+    setStatus(tr("renderingFull"))
   }
-  setRenderUI("busy", "Render pliku: kolejka…", 0.02)
+  setRenderUI("busy", tr("renderQueue"), 0.02)
   cancelRenderPoll()
   try {
     const res = await fetch("/api/render/jobs", {
@@ -1329,12 +1635,12 @@ renderBtn.addEventListener("click", async () => {
     if (!res.ok) throw new Error(await readError(res))
     const job = await res.json()
     renderJobId = job.job_id
-    setRenderUI("busy", `Render pliku: ${job.message || "synteza…"}`, job.progress || 0.02)
+    setRenderUI("busy", tr("renderMsg", { msg: job.message || tr("synthesis") }), job.progress || 0.02)
     await pollRenderJob(job.job_id)
   } catch (err) {
-    if (err?.name === "AbortError") setStatus("Render do pliku zatrzymany")
+    if (err?.name === "AbortError") setStatus(tr("fileRenderStopped"))
     else {
-      setRenderUI("error", "Render pliku: błąd", 0)
+      setRenderUI("error", tr("renderError"), 0)
       setStatus(err.message || String(err), "error")
     }
     renderJobId = null
@@ -1351,14 +1657,14 @@ async function pollRenderJob(jobId) {
     if (renderJobId !== jobId) return
 
     if (job.status === "cancelled") {
-      setRenderUI("", "Render pliku: anulowany", 0)
+      setRenderUI("", tr("renderCancelled"), 0)
       renderJobId = null
       renderBtn.disabled = false
       return
     }
     if (job.status === "error") {
-      setRenderUI("error", "Render pliku: błąd", job.progress || 0)
-      setStatus(job.error || "Błąd renderu", "error")
+      setRenderUI("error", tr("renderError"), job.progress || 0)
+      setStatus(job.error || tr("renderErrorMsg"), "error")
       renderJobId = null
       renderBtn.disabled = false
       return
@@ -1366,7 +1672,7 @@ async function pollRenderJob(jobId) {
 
     setRenderUI(
       "busy",
-      `Render pliku: ${job.message || "synteza…"}`,
+      tr("renderMsg", { msg: job.message || tr("synthesis") }),
       job.progress || 0,
     )
 
@@ -1383,8 +1689,8 @@ async function pollRenderJob(jobId) {
       a.download = name
       a.click()
       URL.revokeObjectURL(url)
-      setRenderUI("ready", `Render pliku: zapisano ${name}`, 1)
-      setStatus(`Zapisano ${name}`, "ok")
+      setRenderUI("ready", tr("renderSaved", { name }), 1)
+      setStatus(tr("saved", { name }), "ok")
       renderJobId = null
       renderBtn.disabled = false
       return
@@ -1393,7 +1699,7 @@ async function pollRenderJob(jobId) {
     renderPollTimer = setTimeout(() => pollRenderJob(jobId), POLL_MS)
   } catch (err) {
     if (renderJobId !== jobId) return
-    setRenderUI("error", "Render pliku: błąd", 0)
+    setRenderUI("error", tr("renderError"), 0)
     setStatus(err.message || String(err), "error")
     renderJobId = null
     renderBtn.disabled = false
@@ -1479,7 +1785,7 @@ function drawSelectionStrip(L) {
 
   ctx2d.fillStyle = "#6a7384"
   ctx2d.font = "11px IBM Plex Sans, sans-serif"
-  ctx2d.fillText("Podgląd (przeciągnij od–do)", L.x + 6, sel.y + 12)
+  ctx2d.fillText(tr("previewDrag"), L.x + 6, sel.y + 12)
 
   const s0 = timeToX(selStart, L)
   const s1 = timeToX(selEnd, L)

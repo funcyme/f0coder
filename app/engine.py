@@ -230,11 +230,11 @@ class VocoderEngine:
         gap_mode = normalize_gap_mode(gap_mode)
         report = progress or (lambda _p, _m: None)
         if start is None or duration is None:
-            report(0.02, "Mapowanie pitchu")
+            report(0.02, "Mapping pitch")
             f0 = map_f0_frames(prepared.times, prepared.freqs, offset, 0, prepared.n_frames)
             ref = map_f0_frames(prepared.ref_times, prepared.ref_freqs, 0.0, 0, prepared.n_frames)
             f0 = apply_gap_mode_f0(f0, ref, gap_mode, seed=0.0, hold_max_ms=hold_max_ms)
-            report(0.08, "Synteza vocodera")
+            report(0.08, "Vocoder synthesis")
             if prepared.n_frames > CHUNK_FRAMES:
                 wav = self._infer_chunked(
                     prepared.mel,
@@ -243,12 +243,12 @@ class VocoderEngine:
                 )
             else:
                 wav = self._infer(prepared.mel, f0)
-                report(0.92, "Synteza gotowa")
+                report(0.92, "Synthesis done")
             wav = match_length(wav, prepared.n_frames * HOP)
-            report(0.95, "Łączenie luk")
+            report(0.95, "Filling gaps")
             wav = fill_gaps_with_original(wav, prepared.y, f0[0], 0)
             wav = match_length(wav, len(prepared.y))
-            report(1.0, "Gotowe")
+            report(1.0, "Done")
             return np.clip(wav, -1.0, 1.0).astype(np.float32)
 
         wav, _ = self._synth_range(
@@ -280,10 +280,10 @@ class VocoderEngine:
         duration = float(np.clip(duration, 0.1, max(0.1, max_duration)))
         end = min(start + duration, prepared.duration)
         if end <= start:
-            raise ValueError("Zakres podglądu jest pusty.")
+            raise ValueError("Preview range is empty.")
 
         report = progress or (lambda _p, _m: None)
-        report(0.05, "Przygotowanie okna")
+        report(0.05, "Preparing window")
 
         ctx = PREVIEW_CONTEXT
         synth_start = max(0.0, start - ctx)
@@ -299,7 +299,7 @@ class VocoderEngine:
         seed = last_f0_before(prepared.times, prepared.freqs, offset, i0) if gap_mode == "hold_last" else 0.0
         f0 = apply_gap_mode_f0(f0, ref, gap_mode, seed=seed, hold_max_ms=hold_max_ms)
 
-        report(0.12, "Synteza vocodera")
+        report(0.12, "Vocoder synthesis")
         n_frames = i1 - i0
         if n_frames > chunk_frames:
             wav = self._infer_chunked(
@@ -310,12 +310,12 @@ class VocoderEngine:
             )
         else:
             wav = self._infer(mel, f0)
-            report(0.90, "Synteza gotowa")
+            report(0.90, "Synthesis done")
         target_len = n_frames * HOP
         wav = match_length(wav, target_len)
 
         abs_start = i0 * HOP
-        report(0.93, "Łączenie luk")
+        report(0.93, "Filling gaps")
         wav = fill_gaps_with_original(
             wav,
             prepared.y,
@@ -327,7 +327,7 @@ class VocoderEngine:
         cut1 = cut0 + int(round((end - start) * SR))
         cut0 = max(0, min(cut0, len(wav)))
         cut1 = max(cut0, min(cut1, len(wav)))
-        report(1.0, "Podgląd gotowy")
+        report(1.0, "Preview ready")
         return wav[cut0:cut1].astype(np.float32), start
 
     def _infer(self, mel: np.ndarray, f0: np.ndarray) -> np.ndarray:
@@ -355,7 +355,7 @@ class VocoderEngine:
             wav = self._infer(mel[:, start:end, :], f0[:, start:end])
             wav = match_length(wav, (end - start) * HOP)
             pieces.append(wav)
-            report((idx + 1) / total, f"Synteza {idx + 1}/{total}")
+            report((idx + 1) / total, f"Synthesis {idx + 1}/{total}")
         merged = np.array([], dtype=np.float32)
         for piece in pieces:
             merged = merge_with_crossfade(merged, piece, CROSSFADE)

@@ -31,11 +31,19 @@ body {
   border-bottom: 1px solid var(--line);
 }
 
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
 h1 {
   margin: 0;
-  font-size: 1.35rem;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 1.5rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.06em;
+  color: var(--accent);
 }
 
 .sub, #model-status {
@@ -55,6 +63,31 @@ h1 {
 .top-right #model-status {
   margin: 0;
   text-align: right;
+}
+
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.lang-switch button {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+.lang-switch button:hover:not(:disabled) {
+  background: var(--btn-hover);
+}
+
+.lang-switch button.active {
+  background: #3a3420;
+  border-color: #6a5a28;
+  color: var(--accent);
 }
 
 .pitch-tool {

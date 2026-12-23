@@ -58,7 +58,7 @@ def pitch_csv_bytes(times: np.ndarray, freqs: np.ndarray, header: bool = False) 
 def normalize_backend(name: str | None) -> str:
     backend = (name or DEFAULT_BACKEND).strip().lower()
     if backend not in BACKENDS:
-        raise ValueError(f"Nieznany backend pitchu: {backend!r}. Dostępne: {', '.join(BACKENDS)}")
+        raise ValueError(f"Unknown pitch backend: {backend!r}. Available: {', '.join(BACKENDS)}")
     return backend
 
 
@@ -115,7 +115,7 @@ class PitchExtractor:
         f0 = sanitize_f0(f0)
         times = np.asarray(times, dtype=np.float64).reshape(-1)
         if len(times) != len(f0) or len(times) < 2:
-            raise ValueError(f"Zły wynik pitchu: times={len(times)} f0={len(f0)}")
+            raise ValueError(f"Bad pitch result: times={len(times)} f0={len(f0)}")
         self.ready = True
         self.error = None
         return times, f0.astype(np.float32)

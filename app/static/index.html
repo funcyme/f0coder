@@ -1,33 +1,38 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dopasowanie pitchu</title>
-  <link rel="stylesheet" href="/style.css?v=16">
+  <title>f0coder</title>
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
   <header class="top">
     <div>
-      <h1>Dopasowanie pitchu</h1>
-      <p class="sub">Source / target audio; CSV opcjonalnie. Shift+LPM przesuwa pitch. Monitor L/R poniżej.</p>
+      <h1 data-i18n="title">f0coder</h1>
+      <p class="sub" data-i18n="subtitle">Source / target audio; CSV optional. Shift+LMB shifts pitch. L/R monitor below.</p>
     </div>
     <div class="top-right">
-      <p id="model-status">Sprawdzanie modelu…</p>
+      <p id="model-status">Checking model…</p>
+      <div class="top-actions">
+      <div class="lang-switch" role="group" aria-label="Language / Język">
+        <button type="button" data-lang="pl" aria-pressed="false">🇵🇱 PL</button>
+        <button type="button" data-lang="en" class="active" aria-pressed="true">🇬🇧 EN</button>
+      </div>
       <div class="pitch-tool" id="pitch-tool">
-        <button id="pitch-tool-toggle" type="button" aria-expanded="false" aria-controls="pitch-tool-panel">
-          Ekstrakcja pitchu
+        <button id="pitch-tool-toggle" type="button" aria-expanded="false" aria-controls="pitch-tool-panel" data-i18n="pitchToolToggle">
+          Pitch extraction
         </button>
         <div class="pitch-tool-panel" id="pitch-tool-panel" hidden>
-          <p class="pitch-tool-title">Audio → CSV (niezależnie od sesji)</p>
+          <p class="pitch-tool-title" data-i18n="pitchToolTitle">Audio → CSV (independent of session)</p>
           <label class="file">
-            <span class="pick">Audio</span>
+            <span class="pick" data-i18n="audio">Audio</span>
             <input id="pitch-tool-audio" type="file" accept="audio/*,.wav,.mp3,.flac,.ogg,.m4a">
-            <span id="pitch-tool-audio-name" class="name">brak</span>
+            <span id="pitch-tool-audio-name" class="name">none</span>
           </label>
           <label class="backend">
-            <span class="pick">Model</span>
-            <select id="pitch-tool-backend" aria-label="Model ekstrakcji pitchu">
+            <span class="pick" data-i18n="model">Model</span>
+            <select id="pitch-tool-backend" aria-label="Pitch extraction model" data-i18n-aria="pitchModelAria">
               <option value="swiftf0" selected>swiftf0</option>
               <option value="rmvpe">rmvpe</option>
               <option value="fcpe">fcpe</option>
@@ -35,9 +40,10 @@
               <option value="pesto">pesto</option>
             </select>
           </label>
-          <button id="pitch-tool-run" type="button" disabled>Wyodrębnij i pobierz CSV</button>
+          <button id="pitch-tool-run" type="button" disabled data-i18n="pitchToolRun">Extract and download CSV</button>
           <p id="pitch-tool-status" class="pitch-tool-status"></p>
         </div>
+      </div>
       </div>
     </div>
   </header>
@@ -45,44 +51,44 @@
   <section class="panel files">
     <div class="files-grid">
       <div class="file-col">
-        <h2 class="col-title">Source audio</h2>
+        <h2 class="col-title" data-i18n="sourceAudio">Source audio</h2>
         <label class="file">
-          <span class="pick">Audio</span>
+          <span class="pick" data-i18n="audio">Audio</span>
           <input id="source-audio" type="file" accept="audio/*,.wav,.mp3,.flac,.ogg,.m4a">
-          <span id="source-audio-name" class="name">brak</span>
+          <span id="source-audio-name" class="name">none</span>
         </label>
         <label class="check">
           <input id="source-csv-toggle" type="checkbox">
-          <span>Use custom .csv pitch</span>
+          <span data-i18n="useCustomCsv">Use custom .csv pitch</span>
         </label>
         <label class="file csv-slot" id="source-csv-slot" hidden>
-          <span class="pick">Pitch (.csv)</span>
+          <span class="pick" data-i18n="pitchCsv">Pitch (.csv)</span>
           <input id="source-pitch" type="file" accept=".csv,text/csv,text/plain">
-          <span id="source-pitch-name" class="name">brak</span>
+          <span id="source-pitch-name" class="name">none</span>
         </label>
       </div>
       <div class="file-col">
-        <h2 class="col-title">Target audio</h2>
+        <h2 class="col-title" data-i18n="targetAudio">Target audio</h2>
         <label class="file">
-          <span class="pick">Audio</span>
+          <span class="pick" data-i18n="audio">Audio</span>
           <input id="target-audio" type="file" accept="audio/*,.wav,.mp3,.flac,.ogg,.m4a">
-          <span id="target-audio-name" class="name">brak</span>
+          <span id="target-audio-name" class="name">none</span>
         </label>
         <label class="check">
           <input id="target-csv-toggle" type="checkbox">
-          <span>Use custom .csv pitch</span>
+          <span data-i18n="useCustomCsv">Use custom .csv pitch</span>
         </label>
         <label class="file csv-slot" id="target-csv-slot" hidden>
-          <span class="pick">Pitch (.csv)</span>
+          <span class="pick" data-i18n="pitchCsv">Pitch (.csv)</span>
           <input id="target-pitch" type="file" accept=".csv,text/csv,text/plain">
-          <span id="target-pitch-name" class="name">brak</span>
+          <span id="target-pitch-name" class="name">none</span>
         </label>
       </div>
     </div>
     <div class="files-actions">
       <label class="backend">
-        <span class="pick">Backend pitchu (gdy brak CSV)</span>
-        <select id="pitch-backend" aria-label="Backend ekstrakcji pitchu">
+        <span class="pick" data-i18n="pitchBackendLabel">Pitch backend (when no CSV)</span>
+        <select id="pitch-backend" aria-label="Pitch extraction backend" data-i18n-aria="pitchBackendAria">
           <option value="swiftf0" selected>swiftf0</option>
           <option value="rmvpe">rmvpe</option>
           <option value="fcpe">fcpe</option>
@@ -90,12 +96,12 @@
           <option value="pesto">pesto</option>
         </select>
       </label>
-      <button id="load" type="button" disabled>Wczytaj</button>
-      <button id="dl-source-pitch" type="button" disabled>Pobierz CSV source</button>
-      <button id="dl-target-pitch" type="button" disabled>Pobierz CSV target</button>
+      <button id="load" type="button" disabled data-i18n="load">Load</button>
+      <button id="dl-source-pitch" type="button" disabled data-i18n="dlSourcePitch">Download source CSV</button>
+      <button id="dl-target-pitch" type="button" disabled data-i18n="dlTargetPitch">Download target CSV</button>
     </div>
     <div class="row buffer-row load-row" id="load-row" hidden>
-      <span id="load-label" class="buffer-label">Wczytywanie: —</span>
+      <span id="load-label" class="buffer-label">Loading: —</span>
       <div class="progress" aria-hidden="true">
         <div id="load-bar" class="progress-bar"></div>
       </div>
@@ -103,24 +109,24 @@
     </div>
     <div class="monitor-row" id="monitor-row">
       <label class="monitor-ch">
-        <span class="pick">Lewa</span>
-        <select id="mon-left" aria-label="Lewa słuchawka">
-          <option value="source_orig">Source audio oryginalne</option>
-          <option value="source_proc">Source audio po przetworzeniu</option>
-          <option value="target" selected>Target audio</option>
-          <option value="target_tone">Ton pitchu target</option>
+        <span class="pick" data-i18n="left">Left</span>
+        <select id="mon-left" aria-label="Left channel" data-i18n-aria="monLeftAria">
+          <option value="source_orig" data-i18n="monSourceOrig">Original source audio</option>
+          <option value="source_proc" data-i18n="monSourceProc">Processed source audio</option>
+          <option value="target" selected data-i18n="monTarget">Target audio</option>
+          <option value="target_tone" data-i18n="monTargetTone">Target pitch tone</option>
         </select>
-        <input id="mon-left-vol" type="range" min="0" max="100" value="100" aria-label="Głośność lewa">
+        <input id="mon-left-vol" type="range" min="0" max="100" value="100" aria-label="Left volume" data-i18n-aria="leftVolAria">
       </label>
       <label class="monitor-ch">
-        <span class="pick">Prawa</span>
-        <select id="mon-right" aria-label="Prawa słuchawka">
-          <option value="source_orig">Source audio oryginalne</option>
-          <option value="source_proc" selected>Source audio po przetworzeniu</option>
-          <option value="target">Target audio</option>
-          <option value="target_tone">Ton pitchu target</option>
+        <span class="pick" data-i18n="right">Right</span>
+        <select id="mon-right" aria-label="Right channel" data-i18n-aria="monRightAria">
+          <option value="source_orig" data-i18n="monSourceOrig">Original source audio</option>
+          <option value="source_proc" selected data-i18n="monSourceProc">Processed source audio</option>
+          <option value="target" data-i18n="monTarget">Target audio</option>
+          <option value="target_tone" data-i18n="monTargetTone">Target pitch tone</option>
         </select>
-        <input id="mon-right-vol" type="range" min="0" max="100" value="100" aria-label="Głośność prawa">
+        <input id="mon-right-vol" type="range" min="0" max="100" value="100" aria-label="Right volume" data-i18n-aria="rightVolAria">
       </label>
     </div>
   </section>
@@ -132,54 +138,54 @@
   <section class="panel controls" hidden id="controls">
     <div class="row">
       <label class="offset-edit">
-        <span class="pick">Offset (s)</span>
+        <span class="pick" data-i18n="offset">Offset (s)</span>
         <input id="offset-input" type="number" step="0.001" value="0">
       </label>
       <label class="gap-mode">
-        <span class="pick">Przy braku pitchu</span>
+        <span class="pick" data-i18n="gapModeLabel">When pitch is missing</span>
         <select id="gap-mode">
-          <option value="original">użyj oryginału</option>
-          <option value="hold_last" selected>użyj ostatniego</option>
+          <option value="original" data-i18n="gapOriginalOpt">use original</option>
+          <option value="hold_last" selected data-i18n="gapHoldOpt">hold last</option>
         </select>
       </label>
       <label class="hold-limit" id="hold-limit-wrap">
         <span class="check inline">
           <input id="hold-limit-toggle" type="checkbox">
-          <span>Limit hold (ms)</span>
+          <span data-i18n="holdLimit">Hold limit (ms)</span>
         </span>
         <input id="hold-limit-ms" type="number" min="1" step="1" value="200" disabled>
       </label>
       <label class="check">
         <input id="auto-preview" type="checkbox">
-        <span>Automatycznie renderuj podgląd</span>
+        <span data-i18n="autoPreview">Automatically render preview</span>
       </label>
-      <span class="hint">LPM = pan · klik = start podglądu · Shift+LPM = pitch · spacja = pauza · pasek u góry = zakres · Ctrl+Z · kółko = zoom</span>
+      <span class="hint" data-i18n="hint">LMB = pan · click = preview start · Shift+LMB = pitch · space = pause · top strip = range · Ctrl+Z · wheel = zoom</span>
     </div>
     <div class="row play-row">
-      <span class="legend"><i class="ref"></i> source pitch</span>
-      <span class="legend"><i class="apply"></i> target pitch</span>
-      <span id="sel-label" class="sel-label">Podgląd: —</span>
-      <button id="play-preview" type="button">Renderuj podgląd</button>
-      <button id="play-from-start" type="button">Odtwórz podgląd od początku</button>
-      <button id="stop-preview-render" type="button">Zatrzymaj renderowanie podglądu</button>
+      <span class="legend"><i class="ref"></i> <span data-i18n="legendSource">source pitch</span></span>
+      <span class="legend"><i class="apply"></i> <span data-i18n="legendTarget">target pitch</span></span>
+      <span id="sel-label" class="sel-label">Preview: —</span>
+      <button id="play-preview" type="button" data-i18n="playPreview">Render preview</button>
+      <button id="play-from-start" type="button" data-i18n="playFromStart">Play preview from start</button>
+      <button id="stop-preview-render" type="button" data-i18n="stopPreviewRender">Stop preview rendering</button>
       <div class="render-group">
-        <select id="render-scope" aria-label="Zakres renderu">
-          <option value="full" selected>całość</option>
-          <option value="preview">podgląd</option>
+        <select id="render-scope" aria-label="Render range" data-i18n-aria="renderScopeAria">
+          <option value="full" selected data-i18n="renderFull">full file</option>
+          <option value="preview" data-i18n="renderPreviewScope">preview</option>
         </select>
-        <button id="render" type="button" class="primary">Renderuj</button>
+        <button id="render" type="button" class="primary" data-i18n="render">Render</button>
       </div>
-      <button id="stop" type="button">Zatrzymaj render</button>
+      <button id="stop" type="button" data-i18n="stop">Stop render</button>
     </div>
     <div class="row buffer-row" id="buffer-row">
-      <span id="buffer-label" class="buffer-label">Bufor podglądu: —</span>
+      <span id="buffer-label" class="buffer-label">Preview buffer: —</span>
       <div class="progress" aria-hidden="true">
         <div id="buffer-bar" class="progress-bar"></div>
       </div>
       <span id="buffer-pct" class="buffer-pct">0%</span>
     </div>
     <div class="row buffer-row" id="render-row">
-      <span id="render-label" class="buffer-label">Render pliku: —</span>
+      <span id="render-label" class="buffer-label">File render: —</span>
       <div class="progress" aria-hidden="true">
         <div id="render-bar" class="progress-bar"></div>
       </div>
@@ -188,6 +194,6 @@
     <p id="status" class="status"></p>
   </section>
 
-  <script src="/app.js?v=16"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>

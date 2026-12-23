@@ -197,13 +197,13 @@ class RenderIn(BaseModel):
 
 def _finite(name: str, value: float) -> None:
     if not math.isfinite(value):
-        raise HTTPException(status_code=400, detail=f"{name} musi być liczbą.")
+        raise HTTPException(status_code=400, detail=f"{name} must be a number.")
 
 
 def _get_session(session_id: str) -> SessionRecord:
     record = sessions.get(session_id)
     if record is None:
-        raise HTTPException(status_code=404, detail="Nie ma takiej sesji. Wczytaj pliki ponownie.")
+        raise HTTPException(status_code=404, detail="No such session. Load the files again.")
     return record
 
 
@@ -327,7 +327,7 @@ async def extract_pitch_csv(
     """Niezależna ekstrakcja F0 → CSV (bez sesji vocodera)."""
     audio_bytes = await audio.read()
     if not audio_bytes:
-        raise HTTPException(status_code=400, detail="Plik audio jest pusty.")
+        raise HTTPException(status_code=400, detail="Audio file is empty.")
     try:
         backend = normalize_backend(pitch_backend)
     except ValueError as exc:
@@ -381,9 +381,9 @@ async def create_session(
     src_pitch_bytes = await _read_optional_upload(source_pitch)
     tgt_pitch_bytes = await _read_optional_upload(target_pitch)
     if not src_audio_bytes:
-        raise HTTPException(status_code=400, detail="Plik source audio jest pusty.")
+        raise HTTPException(status_code=400, detail="Source audio file is empty.")
     if not tgt_audio_bytes:
-        raise HTTPException(status_code=400, detail="Plik target audio jest pusty.")
+        raise HTTPException(status_code=400, detail="Target audio file is empty.")
 
     try:
         backend = normalize_backend(pitch_backend)
@@ -497,9 +497,9 @@ async def session_pitch_csv(session_id: str, which: str) -> Response:
         extracted = record.target_pitch_extracted
         stem = f"{record.prepared.audio_stem}_target_pitch"
     else:
-        raise HTTPException(status_code=400, detail='which musi być "source" albo "target".')
+        raise HTTPException(status_code=400, detail='which must be "source" or "target".')
     if not data:
-        raise HTTPException(status_code=404, detail="Brak CSV pitchu w sesji.")
+        raise HTTPException(status_code=404, detail="No pitch CSV in this session.")
     suffix = "_extracted" if extracted else ""
     filename = f"{stem}{suffix}.csv"
     return Response(
@@ -579,7 +579,7 @@ async def start_preview_job(body: PreviewIn) -> dict[str, object]:
             if job.session_id == body.session_id and job.status in ("queued", "running"):
                 with job.lock:
                     job.status = "cancelled"
-                    job.message = "Anulowano"
+                    job.message = "Cancelled"
 
     target_dur = min(float(body.duration), float(record.prepared.duration))
     job = PreviewJob(
@@ -599,7 +599,7 @@ async def start_preview_job(body: PreviewIn) -> dict[str, object]:
             with job.lock:
                 job.status = "error"
                 job.error = str(exc)
-                job.message = "Błąd modelu"
+                job.message = "Model error"
             return
 
         async with infer_lock:
@@ -607,7 +607,7 @@ async def start_preview_job(body: PreviewIn) -> dict[str, object]:
                 if mine != record.preview_gen:
                     with job.lock:
                         job.status = "cancelled"
-                        job.message = "Anulowano"
+                        job.message = "Cancelled"
                     return
 
             with job.lock:
@@ -628,7 +628,7 @@ async def start_preview_job(body: PreviewIn) -> dict[str, object]:
                         if mine != record.preview_gen:
                             with job.lock:
                                 job.status = "cancelled"
-                                job.message = "Anulowano"
+                                job.message = "Cancelled"
                             return
 
                     seg_dur = min(PREVIEW_SEGMENT_SEC, end - cursor)
@@ -657,21 +657,21 @@ async def start_preview_job(body: PreviewIn) -> dict[str, object]:
                     if job.status != "cancelled":
                         job.status = "error"
                         job.error = str(exc)
-                        job.message = "Błąd syntezy"
+                        job.message = "Synthesis error"
                 return
 
             async with record.gen_lock:
                 if mine != record.preview_gen:
                     with job.lock:
                         job.status = "cancelled"
-                        job.message = "Anulowano"
+                        job.message = "Cancelled"
                     return
 
             with job.lock:
                 if job.status == "cancelled":
                     return
                 job.progress = 1.0
-                job.message = "Gotowe"
+                job.message = "Done"
                 job.status = "ready"
             log.info(
                 "job podglądu %s offset=%.3f start=%.3f segments=%s buffered=%.2fs",
@@ -690,7 +690,7 @@ async def start_preview_job(body: PreviewIn) -> dict[str, object]:
 async def preview_job_status(job_id: str) -> dict[str, object]:
     job = preview_jobs.get(job_id)
     if job is None:
-        raise HTTPException(status_code=404, detail="Brak takiego joba podglądu.")
+        raise HTTPException(status_code=404, detail="No such preview job.")
     return job.snapshot()
 
 
@@ -698,12 +698,12 @@ async def preview_job_status(job_id: str) -> dict[str, object]:
 async def cancel_preview_job(job_id: str) -> dict[str, object]:
     job = preview_jobs.get(job_id)
     if job is None:
-        raise HTTPException(status_code=404, detail="Brak takiego joba podglądu.")
+        raise HTTPException(status_code=404, detail="No such preview job.")
     record = sessions.get(job.session_id)
     with job.lock:
         if job.status in ("queued", "running"):
             job.status = "cancelled"
-            job.message = "Anulowano"
+            job.message = "Cancelled"
     if record is not None:
         async with record.gen_lock:
             record.preview_gen += 1
@@ -714,7 +714,7 @@ async def cancel_preview_job(job_id: str) -> dict[str, object]:
 async def preview_job_chunk(job_id: str, chunk_idx: int) -> Response:
     job = preview_jobs.get(job_id)
     if job is None:
-        raise HTTPException(status_code=404, detail="Brak takiego joba podglądu.")
+        raise HTTPException(status_code=404, detail="No such preview job.")
     with job.lock:
         if chunk_idx < 0 or chunk_idx >= len(job.chunks):
             return JSONResponse(
@@ -746,7 +746,7 @@ def _parse_render_scope(body: RenderIn) -> tuple[str, float | None, float | None
         if body.start is None or body.duration is None:
             raise HTTPException(
                 status_code=400,
-                detail="Dla scope=preview wymagane są start i duration.",
+                detail="scope=preview requires start and duration.",
             )
         _finite("start", body.start)
         _finite("duration", body.duration)
@@ -754,7 +754,7 @@ def _parse_render_scope(body: RenderIn) -> tuple[str, float | None, float | None
         duration = body.duration
         scope = "preview"
     elif scope not in ("full", "całość", "all"):
-        raise HTTPException(status_code=400, detail='scope musi być "full" albo "preview".')
+        raise HTTPException(status_code=400, detail='scope must be "full" or "preview".')
     else:
         scope = "full"
     return scope, start, duration
@@ -835,7 +835,7 @@ async def start_render_job(body: RenderIn) -> dict[str, object]:
             with job.lock:
                 job.status = "error"
                 job.error = str(exc)
-                job.message = "Błąd modelu"
+                job.message = "Model error"
             return
 
         def on_progress(value: float, message: str) -> None:
@@ -849,7 +849,7 @@ async def start_render_job(body: RenderIn) -> dict[str, object]:
                 if job.status == "cancelled":
                     return
                 job.status = "running"
-                job.message = "Start syntezy"
+                job.message = "Synthesis started"
             try:
                 wav = await asyncio.to_thread(
                     engine.render,
@@ -866,14 +866,14 @@ async def start_render_job(body: RenderIn) -> dict[str, object]:
                     if job.status != "cancelled":
                         job.status = "error"
                         job.error = str(exc)
-                        job.message = "Błąd parametrów"
+                        job.message = "Parameter error"
                 return
             except RuntimeError as exc:
                 with job.lock:
                     if job.status != "cancelled":
                         job.status = "error"
                         job.error = str(exc)
-                        job.message = "Błąd syntezy"
+                        job.message = "Synthesis error"
                 return
 
             data = wav_bytes(wav)
@@ -882,7 +882,7 @@ async def start_render_job(body: RenderIn) -> dict[str, object]:
                     return
                 job.data = data
                 job.progress = 1.0
-                job.message = "Gotowe"
+                job.message = "Done"
                 job.status = "ready"
             log.info("job render %s %s próbek=%s", job.id[:8], filename, len(wav))
 
@@ -894,7 +894,7 @@ async def start_render_job(body: RenderIn) -> dict[str, object]:
 async def render_job_status(job_id: str) -> dict[str, object]:
     job = render_jobs.get(job_id)
     if job is None:
-        raise HTTPException(status_code=404, detail="Brak takiego joba renderu.")
+        raise HTTPException(status_code=404, detail="No such render job.")
     return job.snapshot()
 
 
@@ -902,11 +902,11 @@ async def render_job_status(job_id: str) -> dict[str, object]:
 async def cancel_render_job(job_id: str) -> dict[str, object]:
     job = render_jobs.get(job_id)
     if job is None:
-        raise HTTPException(status_code=404, detail="Brak takiego joba renderu.")
+        raise HTTPException(status_code=404, detail="No such render job.")
     with job.lock:
         if job.status in ("queued", "running"):
             job.status = "cancelled"
-            job.message = "Anulowano"
+            job.message = "Cancelled"
     return job.snapshot()
 
 
@@ -914,10 +914,10 @@ async def cancel_render_job(job_id: str) -> dict[str, object]:
 async def render_job_download(job_id: str) -> Response:
     job = render_jobs.get(job_id)
     if job is None:
-        raise HTTPException(status_code=404, detail="Brak takiego joba renderu.")
+        raise HTTPException(status_code=404, detail="No such render job.")
     with job.lock:
         if job.status != "ready" or job.data is None:
-            raise HTTPException(status_code=409, detail="Render jeszcze niegotowy.")
+            raise HTTPException(status_code=409, detail="Render is not ready yet.")
         data = job.data
         filename = job.filename
     return Response(
